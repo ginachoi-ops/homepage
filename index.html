@@ -59,6 +59,7 @@
       </a>
       <nav class="sign-nav" id="nav" aria-label="주요 메뉴">
         <a href="#window">매물</a>
+        <a href="#realprice">실거래가</a>
         <a href="#check">계약 전 확인</a>
         <a href="#office">사무소</a>
         <a href="#ask">문의</a>
@@ -111,6 +112,50 @@
           </figure>
         </div>
         <p class="window-note">유리창에 없는 매물도 많아요. 찾는 조건을 남겨 주시면 맞는 매물이 나올 때 연락드려요.</p>
+      </div>
+    </section>
+
+    <!-- 올림픽파크포레온 실거래가 -->
+    <section class="rp" id="realprice" aria-labelledby="rpTitle">
+      <div class="wrap">
+        <div class="rp-head">
+          <h2 id="rpTitle">올림픽파크포레온 실거래가</h2>
+          <p>저희가 직접 맡고 있는 단지예요. 국토교통부에 신고된 올해 아파트 매매 거래를 평형별로 정리했어요.</p>
+        </div>
+
+        <p class="rp-label">전용면적</p>
+        <div class="chips rp-sizes" id="rpSizes" role="group" aria-label="전용면적 고르기"></div>
+
+        <dl class="rp-stats" id="rpStats"></dl>
+
+        <figure class="rp-figure">
+          <div class="rp-legend" aria-hidden="true">
+            <span><i class="lg-dot"></i>거래 1건</span>
+            <span><i class="lg-dot is-direct"></i>직거래</span>
+            <span><i class="lg-line"></i>월별 중간값</span>
+          </div>
+          <div class="rp-chart">
+            <div id="rpChart"></div>
+            <div class="rp-tip" id="rpTip" hidden></div>
+          </div>
+        </figure>
+
+        <details class="rp-table-wrap">
+          <summary>거래 목록 전부 보기</summary>
+          <div class="rp-scroll">
+            <table class="rp-table">
+              <caption id="rpCaption"></caption>
+              <thead><tr><th scope="col">계약일</th><th scope="col">면적</th><th scope="col">층</th><th scope="col">거래금액</th><th scope="col">비고</th></tr></thead>
+              <tbody id="rpRows"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="rp-source">
+          자료: 국토교통부 실거래가 공개시스템, <span id="rpUpdated"></span> 조회. 계약 해제된 거래는 뺐어요.
+          거래는 계약 후 30일 안에 신고하기 때문에 최근 한 달 거래는 더 늘어날 수 있어요.
+          2025년 이전 거래는 대부분 분양권·입주권 거래로 따로 집계돼 여기에는 없어요.
+        </p>
       </div>
     </section>
 
@@ -262,5 +307,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="realprice.js"></script>
 </body>
 </html>
