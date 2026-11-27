@@ -1,0 +1,71 @@
+# 홈페이지를 GitHub Pages에 올리고, 매일 새벽 6시(한국 시간)에 실거래가를 새로 받아 반영해요.
+# - 파일을 고쳐서 올릴 때(push)도 홈페이지가 바로 새로 올라가요.
+# - 저장소 Settings > Secrets and variables > Actions 에 MOLIT_API_KEY(공공데이터포털 인증키)가 있어야
+#   실거래가가 갱신돼요. 인증키가 없거나 국토부 서버가 잠시 안 되면, 기존 자료 그대로 홈페이지만 올려요.
+name: 홈페이지 배포와 실거래가 갱신
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 21 * * *"   # 세계 표준시 21시 = 한국 시간 다음 날 오전 6시
+  workflow_dispatch:        # Actions 화면에서 'Run workflow'로 지금 바로 실행할 수 있어요
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 홈페이지 파일 가져오기
+        uses: actions/checkout@v4
+
+      - name: 국토교통부 실거래가 받기
+        id: fetch
+        continue-on-error: true
+        env:
+          MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          if [ -z "$MOLIT_API_KEY" ]; then
+            echo "::warning::MOLIT_API_KEY 인증키가 아직 없어서 실거래가는 갱신하지 않았어요."
+            exit 0
+          fi
+          python3 scripts/update_realprice.py
+
+      - name: 바뀐 실거래가 저장하기
+        run: |
+          if git diff --quiet -- realprice-data.js; then
+            echo "새 거래가 없어서 저장할 것이 없어요."
+            exit 0
+          fi
+          git config user.name "실거래가 자동 갱신"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add realprice-data.js
+          git commit -m "실거래가 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          git push
+
+      - name: 홈페이지 묶기
+        uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 홈페이지 공개하기
+        id: deployment
+        uses: actions/deploy-pages@v4
