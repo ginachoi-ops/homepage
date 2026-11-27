@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리동네 공인중개사사무소</title>
+  <meta name="description" content="○○동 아파트·빌라·오피스텔·상가·토지 매매, 전세, 월세. 계약 전 서류 확인까지 꼼꼼하게 도와드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 간판 -->
+  <header class="sign">
+    <div class="wrap sign-inner">
+      <a href="#window" class="sign-name">
+        <span class="sign-name-main">우리동네</span>
+        <span class="sign-name-sub">공인중개사사무소</span>
+      </a>
+      <nav class="sign-nav" id="nav" aria-label="주요 메뉴">
+        <a href="#window">매물</a>
+        <a href="#check">계약 전 확인</a>
+        <a href="#office">사무소</a>
+        <a href="#ask">문의</a>
+      </nav>
+      <a href="tel:02-000-0000" class="sign-tel">02-000-0000</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 유리창: 매물 전단 -->
+    <section class="window" id="window" aria-labelledby="windowTitle">
+      <div class="wrap">
+        <div class="window-head">
+          <h1 id="windowTitle">○○동 매물,<br />유리창에 붙이기 전에 여기 먼저 올립니다.</h1>
+          <p class="window-lede">사무소 앞 유리창과 같은 매물이에요. 전단을 누르면 평면도와 자세한 조건을 볼 수 있어요.</p>
+        </div>
+
+        <div class="window-filter" role="group" aria-label="매물 고르기">
+          <div class="chips" id="dealChips">
+            <button class="chip is-on" data-deal="all" aria-pressed="true">전체</button>
+            <button class="chip" data-deal="매매" aria-pressed="false">매매</button>
+            <button class="chip" data-deal="전세" aria-pressed="false">전세</button>
+            <button class="chip" data-deal="월세" aria-pressed="false">월세</button>
+          </div>
+          <label class="type-select">
+            <span class="sr-only">매물 종류</span>
+            <select id="typeSelect">
+              <option value="all">모든 종류</option>
+              <option value="아파트">아파트</option>
+              <option value="빌라">빌라·주택</option>
+              <option value="오피스텔">오피스텔</option>
+              <option value="상가">상가·사무실</option>
+              <option value="토지">토지</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="glass">
+          <ul class="sheets" id="sheets"></ul>
+          <div class="sheets-empty" id="sheetsEmpty" hidden>
+            <p>이 조건의 매물은 지금 유리창에 없어요.</p>
+            <a href="#ask" class="btn-ink">원하는 조건 남기기</a>
+          </div>
+        </div>
+        <p class="window-note">유리창에 없는 매물도 많아요. 찾는 조건을 남겨 주시면 맞는 매물이 나올 때 연락드려요.</p>
+      </div>
+    </section>
+
+    <!-- 계약 전 확인 -->
+    <section class="check" id="check" aria-labelledby="checkTitle">
+      <div class="wrap check-inner">
+        <div class="check-intro">
+          <h2 id="checkTitle">도장 찍기 전에<br />저희가 먼저 봅니다</h2>
+          <p>전세 사기, 숨은 빚, 불법 건축물. 계약서에는 안 보이는 것들이에요. 아래 서류는 모든 계약에서 직접 떼어 보고, 손님께 하나씩 설명드립니다.</p>
+        </div>
+        <ul class="docs">
+          <li>
+            <h3>등기부등본</h3>
+            <p>집주인이 실제 소유자인지, 근저당·가압류 같은 빚이 얼마나 걸려 있는지 확인해요.</p>
+          </li>
+          <li>
+            <h3>건축물대장</h3>
+            <p>위반건축물로 올라가 있지 않은지, 용도가 주거용이 맞는지 봐요. 전세보증보험 가입과 직결돼요.</p>
+          </li>
+          <li>
+            <h3>선순위 보증금</h3>
+            <p>다가구주택이라면 먼저 들어온 세입자들의 보증금 합계를 확인해 내 보증금이 안전한지 따져요.</p>
+          </li>
+          <li>
+            <h3>세금 체납 여부</h3>
+            <p>집주인의 국세·지방세 체납은 보증금보다 먼저 빠져나갈 수 있어요. 열람 동의를 받아 확인해요.</p>
+          </li>
+          <li>
+            <h3>토지이용계획</h3>
+            <p>상가·토지라면 용도지역과 개발 제한을 확인해 원하는 업종이나 건축이 가능한지 미리 알려드려요.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 사무소 -->
+    <section class="office" id="office" aria-labelledby="officeTitle">
+      <div class="wrap office-inner">
+        <div class="office-text">
+          <h2 id="officeTitle">한 동네에서 20년,<br />이웃의 이사를 맡아 왔어요</h2>
+          <p>안녕하세요, 대표 공인중개사 홍길동입니다. ○○동 골목마다 어느 집이 볕이 잘 들고, 어느 길이 밤에 밝은지 알고 있어요.</p>
+          <p>좋은 점만 말씀드리지 않습니다. 단점과 위험한 부분까지 먼저 알려드리고, 결정은 충분히 고민하신 뒤에 하시면 됩니다.</p>
+          <dl class="office-hours">
+            <div><dt>평일</dt><dd>오전 9시 – 오후 7시</dd></div>
+            <div><dt>토요일</dt><dd>오전 10시 – 오후 5시</dd></div>
+            <div><dt>일요일·공휴일</dt><dd>전화로 예약하시면 상담해요</dd></div>
+          </dl>
+        </div>
+
+        <!-- 사무소에 걸어두는 등록증 액자 -->
+        <figure class="cert" aria-label="중개사무소 등록 정보">
+          <div class="cert-paper">
+            <p class="cert-title">중개사무소 등록증</p>
+            <dl class="cert-list">
+              <div><dt>등록번호</dt><dd>00000-0000-00000</dd></div>
+              <div><dt>상호</dt><dd>우리동네 공인중개사사무소</dd></div>
+              <div><dt>대표자</dt><dd>홍길동</dd></div>
+              <div><dt>소재지</dt><dd>서울특별시 ○○구 ○○로 123, 1층</dd></div>
+            </dl>
+            <p class="cert-foot">손해배상책임 보장 공제 가입 (2억 원)</p>
+            <span class="cert-seal" aria-hidden="true">○○<br />구청</span>
+          </div>
+          <figcaption>사무소에 걸어 둔 등록증과 같은 내용이에요.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section class="ask" id="ask" aria-labelledby="askTitle">
+      <div class="wrap ask-inner">
+        <div class="ask-side">
+          <h2 id="askTitle">찾는 집, 내놓을 집을 알려 주세요</h2>
+          <p>남겨 주시면 영업일 하루 안에 전화드려요. 급하시면 바로 전화 주세요.</p>
+          <a href="tel:02-000-0000" class="ask-tel">02-000-0000</a>
+          <a href="tel:010-0000-0000" class="ask-mobile">휴대폰 010-0000-0000</a>
+          <div class="map">
+            <p>지도 자리</p>
+            <small>네이버·카카오 지도 퍼가기 코드를 넣으면 지도가 보여요.</small>
+          </div>
+          <p class="ask-addr">서울특별시 ○○구 ○○로 123, 1층<br />○○역 2번 출구에서 걸어서 3분</p>
+        </div>
+
+        <form class="request" id="requestForm" novalidate>
+          <fieldset class="request-mode">
+            <legend class="sr-only">문의 종류</legend>
+            <label><input type="radio" name="mode" value="find" checked /><span>집 구해요</span></label>
+            <label><input type="radio" name="mode" value="sell" /><span>집 내놓아요</span></label>
+          </fieldset>
+
+          <div class="request-grid">
+            <label class="field">
+              <span>성함</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span>연락처</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required />
+            </label>
+            <label class="field">
+              <span>거래</span>
+              <select name="deal">
+                <option>매매</option>
+                <option>전세</option>
+                <option>월세</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="budgetLabel">예산</span>
+              <input type="text" name="budget" placeholder="예: 전세 3억 이하" />
+            </label>
+            <label class="field field-wide">
+              <span id="memoLabel">원하는 조건</span>
+              <textarea name="memo" rows="4" placeholder="동네, 방 개수, 입주 시기 등"></textarea>
+            </label>
+          </div>
+
+          <label class="agree">
+            <input type="checkbox" name="agree" required />
+            <span>성함과 연락처를 상담 회신에만 쓰고, 상담이 끝나고 1년 뒤 지우는 데 동의해요.</span>
+          </label>
+
+          <button type="submit" class="btn-submit">상담 신청하기</button>
+          <p class="request-msg" id="requestMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <dl class="foot-info">
+        <div><dt>상호</dt><dd>우리동네 공인중개사사무소</dd></div>
+        <div><dt>대표 공인중개사</dt><dd>홍길동</dd></div>
+        <div><dt>중개사무소 등록번호</dt><dd>00000-0000-00000</dd></div>
+        <div><dt>사업자등록번호</dt><dd>000-00-00000</dd></div>
+        <div><dt>소재지</dt><dd>서울특별시 ○○구 ○○로 123, 1층</dd></div>
+        <div><dt>전화</dt><dd>02-000-0000</dd></div>
+      </dl>
+      <p class="foot-note">매물 정보는 바뀔 수 있어요. 계약 전에 현장과 서류를 꼭 확인해 주세요.</p>
+      <p class="foot-copy">© 2026 우리동네 공인중개사사무소</p>
+    </div>
+  </footer>
+
+  <a href="tel:02-000-0000" class="call-bar">전화 걸기 02-000-0000</a>
+
+  <dialog class="detail" id="detail" aria-labelledby="detailTitle">
+    <button class="detail-close" id="detailClose" aria-label="닫기">닫기</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
