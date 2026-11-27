@@ -12,10 +12,48 @@
 </head>
 <body>
 
+  <!-- 두꺼비 그림: 아래에서 <use href="#toad">로 불러 써요. 색은 CSS 변수로 바꿔요. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="toad" viewBox="0 0 120 92">
+      <!-- 뒷다리 -->
+      <ellipse cx="18" cy="70" rx="16" ry="12" fill="var(--toad-dark)"/>
+      <ellipse cx="102" cy="70" rx="16" ry="12" fill="var(--toad-dark)"/>
+      <!-- 몸통 -->
+      <path d="M14 62C14 40 34 30 60 30S106 40 106 62C106 78 86 86 60 86S14 78 14 62Z" fill="var(--toad-body)"/>
+      <!-- 눈두덩 -->
+      <circle cx="38" cy="30" r="14" fill="var(--toad-body)"/>
+      <circle cx="82" cy="30" r="14" fill="var(--toad-body)"/>
+      <!-- 오돌토돌한 등 -->
+      <g fill="var(--toad-dark)">
+        <circle cx="24" cy="56" r="3"/><circle cx="31" cy="66" r="2.2"/><circle cx="96" cy="56" r="3"/>
+        <circle cx="89" cy="66" r="2.2"/><circle cx="52" cy="40" r="2"/><circle cx="68" cy="40" r="2"/>
+        <circle cx="60" cy="46" r="1.6"/><circle cx="26" cy="44" r="1.8"/><circle cx="94" cy="44" r="1.8"/>
+      </g>
+      <!-- 배 -->
+      <ellipse cx="60" cy="74" rx="26" ry="11" fill="var(--toad-belly)"/>
+      <!-- 눈 -->
+      <circle cx="38" cy="29" r="8.5" fill="var(--toad-eye)"/>
+      <circle cx="82" cy="29" r="8.5" fill="var(--toad-eye)"/>
+      <ellipse cx="38" cy="29.5" rx="5" ry="2.4" fill="var(--toad-ink)"/>
+      <ellipse cx="82" cy="29.5" rx="5" ry="2.4" fill="var(--toad-ink)"/>
+      <!-- 입 -->
+      <path d="M30 54Q60 68 90 54" fill="none" stroke="var(--toad-ink)" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- 앞발 -->
+      <g fill="var(--toad-dark)">
+        <ellipse cx="40" cy="86" rx="10" ry="5"/><ellipse cx="80" cy="86" rx="10" ry="5"/>
+      </g>
+      <g fill="var(--toad-body)">
+        <circle cx="32" cy="88" r="2.6"/><circle cx="39" cy="89.5" r="2.6"/><circle cx="46" cy="88" r="2.6"/>
+        <circle cx="74" cy="88" r="2.6"/><circle cx="81" cy="89.5" r="2.6"/><circle cx="88" cy="88" r="2.6"/>
+      </g>
+    </symbol>
+  </svg>
+
   <!-- 간판 -->
   <header class="sign">
     <div class="wrap sign-inner">
       <a href="#window" class="sign-name">
+        <svg class="toad toad-logo" aria-hidden="true"><use href="#toad"/></svg>
         <span class="sign-name-main">두꺼비 부동산</span>
         <span class="sign-name-sub">공인중개사사무소</span>
       </a>
@@ -67,6 +105,10 @@
             <p>이 조건의 매물은 지금 유리창에 없어요.</p>
             <a href="#ask" class="btn-ink">원하는 조건 남기기</a>
           </div>
+          <figure class="toad-sill">
+            <svg class="toad toad-big" role="img" aria-label="창틀에 앉은 두꺼비"><use href="#toad"/></svg>
+            <figcaption>헌 집 줄게, 새 집 다오</figcaption>
+          </figure>
         </div>
         <p class="window-note">유리창에 없는 매물도 많아요. 찾는 조건을 남겨 주시면 맞는 매물이 나올 때 연락드려요.</p>
       </div>

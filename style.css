@@ -62,6 +62,40 @@ h1, h2, h3 { font-weight: 400; }
 .sign-inner { display: flex; align-items: center; gap: 32px; min-height: 68px; }
 .sign-name { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
 .sign-name-main { font-family: var(--display); font-size: 1.6rem; letter-spacing: .02em; }
+
+/* ---------- 두꺼비 ---------- */
+.toad { display: block; overflow: visible; }
+.toad-logo {
+  width: 46px; height: 36px; align-self: center;
+  --toad-body: #c9d77c; --toad-dark: #a3b356; --toad-belly: #f3eecd;
+  --toad-eye: #f4c542; --toad-ink: var(--sign-deep);
+}
+.toad-big {
+  width: 118px; height: 90px;
+  --toad-body: #6f8033; --toad-dark: #55652a; --toad-belly: #d8d29c;
+  --toad-eye: #f2c94c; --toad-ink: #1d2a26;
+  filter: drop-shadow(0 6px 4px rgba(20, 40, 34, .25));
+}
+/* 창틀 아래쪽에 걸터앉은 두꺼비 */
+.toad-sill {
+  position: absolute; right: 36px; bottom: -14px; margin: 0;
+  display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse;
+  pointer-events: none;
+}
+.toad-sill figcaption {
+  font-family: var(--display); font-size: 1.05rem; color: var(--sign);
+  background: var(--paper); padding: 6px 12px; margin-bottom: 64px; position: relative;
+  box-shadow: 0 1px 0 #b8c3be;
+}
+/* 말풍선 꼬리 */
+.toad-sill figcaption::after {
+  content: ""; position: absolute; right: -8px; bottom: 8px;
+  border: 8px solid transparent; border-left-color: var(--paper); border-right: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toad-big { animation: toad-hop .5s cubic-bezier(.3, 1.6, .5, 1) 1.1s both; }
+  @keyframes toad-hop { from { transform: translateY(18px); opacity: 0; } }
+}
 .sign-name-sub { font-size: var(--t-sm); opacity: .85; }
 .sign-nav { display: flex; gap: 28px; margin-left: auto; }
 .sign-nav a { text-decoration: none; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
@@ -116,8 +150,9 @@ h1, h2, h3 { font-weight: 400; }
   border-top-color: #c9d3ce;
   border-bottom-color: #a8b4ae;
   background: rgba(255,255,255,.22);
-  padding: 36px 28px 40px;
+  padding: 36px 28px 116px;
   min-height: 360px;
+  position: relative;
 }
 .sheets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
 
@@ -363,7 +398,11 @@ h1, h2, h3 { font-weight: 400; }
   .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
   .window { padding: 36px 0 48px; }
-  .glass { border-width: 6px; padding: 28px 14px 32px; }
+  .glass { border-width: 6px; padding: 28px 14px 104px; }
+  .toad-sill { right: 12px; }
+  .toad-big { width: 96px; height: 74px; }
+  .toad-sill figcaption { font-size: .95rem; margin-bottom: 52px; }
+  .toad-logo { width: 38px; height: 30px; }
   .sheets { grid-template-columns: 1fr; gap: 36px; }
   .sheet-price { font-size: 1.9rem; }
   .check, .office, .ask { padding: 64px 0; }
